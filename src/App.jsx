@@ -20,6 +20,7 @@ import PlansHub     from './views/PlansHub.jsx'
 import ListsView    from './features/lists/ListsView.jsx'
 import FitnessView  from './features/fitness/FitnessView.jsx'
 import GoalsView    from './features/goals/GoalsView.jsx'
+import ReunionView  from './features/reunion/ReunionView.jsx' // TEMPORARY
 import AddPlanModal from './components/plans/AddPlanModal.jsx'
 
 // ── Toast component ──────────────────────────────────────────────────────────
@@ -106,6 +107,7 @@ export default function App() {
     // Lists, Fitness and Goals load independently, so a plans hiccup never blocks them
     if (tab === 'lists') return <ListsView currentUser={currentUser} />
     if (tab === 'goals') return <GoalsView currentUser={currentUser} />
+    if (tab === 'reunion') return <ReunionView currentUser={currentUser} /> // TEMPORARY
     if (tab === 'fitness') {
       // Default the person switch to whoever is using this phone
       const state = { ...fitness, personId: fitness.personId || currentUser.id }
